@@ -1,13 +1,6 @@
 name: Build Python Package
 
 on:
-  workflow_call:
-    inputs:
-      ref:
-        description: The branch, tag or SHA to checkout. Otherwise, uses the default branch.
-        required: false
-        type: string
-        default: ""
   workflow_dispatch:
     inputs:
       ref:
@@ -25,12 +18,12 @@ jobs:
       attestations: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ inputs.ref }}
       - name: Package
-        uses: hynek/build-and-inspect-python-package@v2
+        uses: hynek/build-and-inspect-python-package@v3.0.2
 
   call-release-github:
     needs: build-package
@@ -69,4 +62,3 @@ jobs:
 
       - name: Upload package to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
-  
